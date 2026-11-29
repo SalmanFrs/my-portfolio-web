@@ -50,8 +50,8 @@ A modern, responsive personal portfolio website showcasing data science pipeline
 ```text
 my-portfolio-web/
 ├── public/
-│   ├── cv-salman-en.pdf
-│   ├── cv-salman-id.pdf
+│   ├── CV-Salman-Faris-Alhaitami-EN.pdf
+│   ├── CV-Salman-Faris-Alhaitami-ID.pdf
 │   ├── favicon.svg
 │   ├── icons.svg
 │   ├── profile.jpg
@@ -207,13 +207,13 @@ Add or update an entry in the `projects` array in `src/data/portfolioData.ts`. T
 
 ### 2. Updating Profile & Resume
 
-The portfolio supports dual-language CV downloads (Indonesian & English). Place your CV PDF files in the `public/` directory (e.g., `cv-salman-id.pdf` and `cv-salman-en.pdf`) and update the respective fields in `src/data/portfolioData.ts`:
+The portfolio supports dual-language CV viewing (Indonesian & English). Place your CV PDF files in the `public/` directory (e.g., `CV-Salman-Faris-Alhaitami-ID.pdf` and `CV-Salman-Faris-Alhaitami-EN.pdf`) and update the respective fields in `src/data/portfolioData.ts`:
 
 ```typescript
 profile: {
   // ...
-  cvUrlId: "/cv-salman-id.pdf", // Indonesian version
-  cvUrlEn: "/cv-salman-en.pdf", // English version
+  cvUrlId: "/CV-Salman-Faris-Alhaitami-ID.pdf", // Indonesian version
+  cvUrlEn: "/CV-Salman-Faris-Alhaitami-EN.pdf", // English version
 }
 ```
 

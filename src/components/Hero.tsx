@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 import { GitHubIconLink, LinkedInIconLink } from "./SocialIcons";
 
@@ -7,12 +7,36 @@ export const Hero: React.FC = () => {
   const { profile } = portfolioData;
   const avatarSrc = profile.avatarUrl.replace(/^\/public\//, "/");
 
-  const [isCVMenuOpen, setIsCVMenuOpen] = React.useState(false);
+  const [isCVMenuOpen, setIsCVMenuOpen] = useState(false);
+  const cvMenuRef = useRef<HTMLDivElement>(null);
 
   const cvUrlId = profile.cvUrlId?.replace(/^\/public\//, "/");
   const cvUrlEn = profile.cvUrlEn?.replace(/^\/public\//, "/");
 
-  const handleDownloadCV = (
+  useEffect(() => {
+    if (!isCVMenuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (cvMenuRef.current && !cvMenuRef.current.contains(event.target as Node)) {
+        setIsCVMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsCVMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isCVMenuOpen]);
+
+  const handleViewCV = (
     e: React.MouseEvent<HTMLAnchorElement>,
     cvUrl?: string,
   ) => {
@@ -67,7 +91,7 @@ export const Hero: React.FC = () => {
               </span>
             </a>
 
-            <div className="relative">
+            <div className="relative" ref={cvMenuRef}>
               <button
                 type="button"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-all"
@@ -76,9 +100,9 @@ export const Hero: React.FC = () => {
                 aria-haspopup="true"
               >
                 <span className="material-symbols-outlined text-sm text-primary">
-                  download
+                  description
                 </span>
-                <span>Download CV</span>
+                <span>View CV</span>
                 <span className="material-symbols-outlined text-sm">
                   {isCVMenuOpen ? "expand_less" : "expand_more"}
                 </span>
@@ -88,8 +112,9 @@ export const Hero: React.FC = () => {
                 <div className="absolute left-0 top-full z-50 mt-2 min-w-52 overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-high shadow-lg">
                   <a
                     href={cvUrlId || "#"}
-                    download="CV-Salman-Faris-Alhaitami-ID.pdf"
-                    onClick={(e) => handleDownloadCV(e, cvUrlId)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => handleViewCV(e, cvUrlId)}
                     className="flex items-center gap-3 px-4 py-3 text-on-surface transition-colors hover:bg-surface-bright"
                   >
                     <span className="text-lg">🇮🇩</span>
@@ -98,8 +123,9 @@ export const Hero: React.FC = () => {
 
                   <a
                     href={cvUrlEn || "#"}
-                    download="CV-Salman-Faris-Alhaitami-EN.pdf"
-                    onClick={(e) => handleDownloadCV(e, cvUrlEn)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => handleViewCV(e, cvUrlEn)}
                     className="flex items-center gap-3 px-4 py-3 text-on-surface transition-colors hover:bg-surface-bright"
                   >
                     <span className="text-lg">🇬🇧</span>
@@ -149,7 +175,7 @@ export const Hero: React.FC = () => {
               <div className="grid grid-cols-2 gap-2 mt-3 text-center">
                 <div className="p-2.5 rounded-lg bg-surface-container border border-outline-variant/20">
                   <span className="block font-label-sm text-label-sm text-outline">
-                    IPK
+                    GPA
                   </span>
                   <span className="font-code-inline text-body-md font-semibold text-secondary">
                     {profile.ipk}

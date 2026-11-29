@@ -27,10 +27,8 @@ import {
   SiPrisma,
   SiPostgresql,
   SiVercel,
-  SiW3Schools,
   SiLaravel,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa6";
 import {
   TbDatabase,
   TbChartBar,
@@ -58,7 +56,6 @@ export const skillIconMap: Record<string, React.ReactElement> = {
   Python: <SiPython />,
   JavaScript: <SiJavascript />,
   TypeScript: <SiTypescript />,
-  Java: <FaJava />,
   PHP: <SiPhp />,
   SQL: <TbDatabase />,
 
@@ -78,7 +75,6 @@ export const skillIconMap: Record<string, React.ReactElement> = {
   // Web Development
   HTML: <SiHtml5 />,
   CSS: <SiCss />,
-  "W3.CSS": <SiW3Schools />,
   React: <SiReact />,
   Vite: <SiVite />,
   "Next.js": <SiNextdotjs />,
