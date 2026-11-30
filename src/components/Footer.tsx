@@ -1,7 +1,7 @@
-import React from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { SiGithub } from 'react-icons/si';
-import { FaLinkedin } from 'react-icons/fa6';
+import React from "react";
+import { portfolioData } from "../data/portfolioData";
+import { SiGithub } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa6";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
             </span>
             <span className="text-outline-variant">/</span>
             <span className="font-body-sm text-body-sm text-on-surface-variant">
-              Teknik Informatika
+              Informatics Engineering
             </span>
           </div>
           <p className="font-body-sm text-body-sm text-outline text-center md:text-left">
