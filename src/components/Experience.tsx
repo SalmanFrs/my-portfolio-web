@@ -1,83 +1,80 @@
-import React from 'react';
+import { LuBriefcase, LuCalendar, LuMapPin } from 'react-icons/lu';
 import { portfolioData } from '../data/portfolioData';
+import { SectionHeading } from './SectionHeading';
 
-export const Experience: React.FC = () => {
-  const { experiences } = portfolioData;
+const brinTechStack = [
+  'Python',
+  'Streamlit',
+  'Scikit-learn',
+  'FFT',
+  'Isolation Forest',
+  'K-Means',
+  'Hugging Face',
+];
 
+export function Experience() {
   return (
-    <section className="py-20 scroll-mt-20" id="experience">
-      {/* Header */}
-      <div className="flex flex-col space-y-2 mb-14">
-        <div className="inline-flex items-center gap-2 font-label-sm text-label-sm text-primary uppercase tracking-widest">
-          <span className="material-symbols-outlined text-sm">history_edu</span>
-          <span>Track Record &amp; Foundation</span>
-        </div>
-        <h2 className="font-headline-lg text-headline-lg tracking-tight text-on-surface">
-          Education &amp; Experience
-        </h2>
-        <p className="font-body-md text-body-md text-on-surface-variant max-w-xl">
-          A record of professional experience and academic achievements.
-        </p>
-      </div>
+    <section id="experience" className="border-b border-border bg-surface/60 py-16 sm:py-20">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="experience-heading"
+          eyebrow="Experience"
+          title="Work & Research Experience"
+          description="Practical experience in full-stack development, data analysis, and applied research."
+        />
 
-      {/* Vertical Timeline */}
-      <div className="relative pl-6 md:pl-8 space-y-12 before:absolute before:left-2 md:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-highest">
-        {experiences.map((item) => {
-          const isPrimary = item.accentColor === 'primary';
-          const isSecondary = item.accentColor === 'secondary';
-
-          const borderDotClass = isPrimary
-            ? 'border-primary group-hover:bg-primary'
-            : isSecondary
-            ? 'border-secondary group-hover:bg-secondary'
-            : 'border-outline group-hover:border-primary';
-
-          const innerDotClass = isPrimary
-            ? 'bg-primary-fixed'
-            : isSecondary
-            ? 'bg-secondary-fixed'
-            : 'bg-outline';
-
-          const orgClass = isPrimary
-            ? 'text-primary'
-            : isSecondary
-            ? 'text-secondary'
-            : 'text-on-surface-variant';
-
-          return (
-            <div key={item.id} className="relative group">
-              {/* Timeline Indicator Dot */}
-              <div
-                className={`absolute -left-[27px] md:-left-[31px] top-1.5 w-4 h-4 rounded-full bg-surface-dim border-2 ${borderDotClass} transition-colors flex items-center justify-center`}
-              >
-                <div className={`w-1.5 h-1.5 rounded-full ${innerDotClass}`}></div>
-              </div>
-
-              {/* Card */}
-              <div className="rounded-xl bg-surface-container p-6 shadow-sm hover:bg-surface-container-high transition-colors border border-outline-variant/20">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                  <h3 className="font-headline-sm text-headline-sm text-on-surface">
-                    {item.role}
+        <div className="space-y-6">
+          {portfolioData.experiences.map((exp) => (
+            <article
+              key={exp.id}
+              className="rounded-2xl border border-border bg-white/75 p-6 shadow-frost backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_1px_2px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(2_132_199/0.28)]"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ice">
+                    <LuBriefcase className="h-3.5 w-3.5 shrink-0" />
+                    <span>{exp.organization}</span>
+                  </div>
+                  <h3 className="mt-1 font-heading text-lg font-bold text-foreground">
+                    {exp.role}
                   </h3>
-                  <span className="font-label-sm text-label-sm text-secondary px-2.5 py-0.5 rounded bg-surface-container-highest w-fit">
-                    {item.period}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-right">
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-sky-100 bg-surface px-2.5 py-1 font-medium text-foreground">
+                    <LuCalendar className="h-3.5 w-3.5 text-ice" />
+                    {exp.period}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <LuMapPin className="h-3.5 w-3.5 text-ice" />
+                    {exp.location}
                   </span>
                 </div>
-                <p className={`font-body-sm text-body-sm font-medium mb-3 ${orgClass}`}>
-                  {item.organization} • {item.location}
-                </p>
-                <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed space-y-1.5">
-                  {item.bullets.map((bullet, idx) => (
-                    <p key={idx} className="leading-relaxed">
-                      {bullet.startsWith('•') ? bullet : `• ${bullet}`}
-                    </p>
-                  ))}
-                </div>
               </div>
-            </div>
-          );
-        })}
+
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {exp.bullets.map((item, hIdx) => (
+                  <li key={hIdx} className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border pt-4">
+                {brinTechStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-sky-100 bg-surface px-2.5 py-1 text-[11px] font-medium text-foreground/85"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
+}

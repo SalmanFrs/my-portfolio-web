@@ -14,9 +14,6 @@ backups
 *.local
 public/images/.originals/
 
-# Local AI Agent configuration
-AGENTS.md
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

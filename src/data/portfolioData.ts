@@ -360,18 +360,6 @@ export const portfolioData: PortfolioData = {
         "Deployed the dashboard to a private Hugging Face Spaces environment to ensure data privacy and provide live interactive signal exploration for research validation.",
       ],
     },
-    {
-      id: "edu-degree",
-      role: "Bachelor of Informatics Engineering (S.Kom.)",
-      organization: "Universitas Komputer Indonesia",
-      period: "October 2022 - August 2026",
-      location: "Bandung, West Java, Indonesia",
-      accentColor: "neutral",
-      bullets: [
-        'Graduated with Magna Cum Laude honors (GPA: 3.80/4.00) with a thesis titled "Road Pothole Severity Classification Based on 3D Volume Estimation Using YOLOv11 and PothRGBD Depth Map Fusion".',
-        "Relevant Coursework: Data Structures & Algorithms, Clean Code & Design Patterns, Web Engineering, Database Systems, Machine Learning, Business Intelligence & Data Visualization, and Image Processing.",
-      ],
-    },
   ],
 
   certifications: [

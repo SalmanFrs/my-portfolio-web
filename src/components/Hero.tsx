@@ -1,199 +1,126 @@
-
-import React, { useEffect, useRef, useState } from "react";
+import { LuArrowRight, LuMail, LuMapPin } from "react-icons/lu";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { portfolioData } from "../data/portfolioData";
-import { GitHubIconLink, LinkedInIconLink } from "./SocialIcons";
 
-export const Hero: React.FC = () => {
+export function Hero() {
   const { profile } = portfolioData;
-  const avatarSrc = profile.avatarUrl.replace(/^\/public\//, "/");
-
-  const [isCVMenuOpen, setIsCVMenuOpen] = useState(false);
-  const cvMenuRef = useRef<HTMLDivElement>(null);
-
-  const cvUrlId = profile.cvUrlId?.replace(/^\/public\//, "/");
-  const cvUrlEn = profile.cvUrlEn?.replace(/^\/public\//, "/");
-
-  useEffect(() => {
-    if (!isCVMenuOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (cvMenuRef.current && !cvMenuRef.current.contains(event.target as Node)) {
-        setIsCVMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsCVMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isCVMenuOpen]);
-
-  const handleViewCV = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    cvUrl?: string,
-  ) => {
-    if (!cvUrl || cvUrl === "#") {
-      e.preventDefault();
-      alert("The CV file is currently unavailable. Please try again later.");
-      return;
-    }
-
-    setIsCVMenuOpen(false);
-  };
 
   return (
-    <section
-      className="relative pt-12 pb-24 flex flex-col justify-center min-h-[calc(100vh-4rem)]"
-      id="home"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        {/* Left Column: Bio & Intro */}
-        <div className="lg:col-span-7 flex flex-col items-start space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
-            <span className="font-label-sm text-label-sm text-secondary tracking-wide uppercase font-medium">
-              {profile.titleTag}
+    <section className="relative overflow-hidden border-b border-border bg-background py-16 sm:py-24">
+      <div
+        className="frost-grid pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
+        <div className="min-w-0">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-accent/80 px-3.5 py-1 text-xs font-semibold text-accent-foreground">
+            <span className="h-2 w-2 rounded-full bg-ice" />
+            <span>{profile.workPreference}</span>
+            <span className="text-sky-300">•</span>
+            <span className="inline-flex items-center gap-1">
+              <LuMapPin className="h-3 w-3" />
+              {profile.location}
             </span>
           </div>
 
-          <div className="space-y-2">
-            <h1 className="font-headline-xl text-headline-xl tracking-tight text-on-surface">
-              {profile.fullName},{" "}
-              <span className="text-primary font-normal text-headline-lg">
-                {profile.degree}
-              </span>
-            </h1>
-            <p className="font-headline-md text-headline-md text-primary-fixed leading-snug font-medium">
-              {profile.headline}
-            </p>
-          </div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-ice">
+            {profile.titleTag}
+          </p>
 
-          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            {profile.fullName}{" "}
+            <span className="text-ice">{profile.degree}</span>
+          </h1>
+
+          <p className="mt-3 font-heading text-lg font-semibold text-foreground/85 sm:text-xl">
+            {profile.headline}
+          </p>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {profile.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-semibold shadow-md hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all group"
               href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-sm font-semibold text-white shadow-frost transition-all duration-200 hover:bg-[#0284C7] hover:shadow-[0_8px_24px_-8px_rgba(2,132,199,0.55)] active:scale-[0.98]"
             >
               <span>View Projects</span>
-              <span className="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">
-                arrow_downward
-              </span>
+              <LuArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
 
-            <div className="relative" ref={cvMenuRef}>
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-all"
-                onClick={() => setIsCVMenuOpen((prev) => !prev)}
-                aria-expanded={isCVMenuOpen}
-                aria-haspopup="true"
-              >
-                <span className="material-symbols-outlined text-sm text-primary">
-                  description
-                </span>
-                <span>View CV</span>
-                <span className="material-symbols-outlined text-sm">
-                  {isCVMenuOpen ? "expand_less" : "expand_more"}
-                </span>
-              </button>
-
-              {isCVMenuOpen && (
-                <div className="absolute left-0 top-full z-50 mt-2 min-w-52 overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-high shadow-lg">
-                  <a
-                    href={cvUrlId || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => handleViewCV(e, cvUrlId)}
-                    className="flex items-center gap-3 px-4 py-3 text-on-surface transition-colors hover:bg-surface-bright"
-                  >
-                    <span className="text-lg">🇮🇩</span>
-                    <span>Bahasa Indonesia</span>
-                  </a>
-
-                  <a
-                    href={cvUrlEn || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => handleViewCV(e, cvUrlEn)}
-                    className="flex items-center gap-3 px-4 py-3 text-on-surface transition-colors hover:bg-surface-bright"
-                  >
-                    <span className="text-lg">🇬🇧</span>
-                    <span>English</span>
-                  </a>
-                </div>
-              )}
-            </div>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-white/80 px-5 py-2.5 text-sm font-semibold text-foreground backdrop-blur-sm transition-colors hover:border-sky-200 hover:bg-accent/50"
+            >
+              <LuMail className="h-4 w-4 text-ice" />
+              <span>Contact Me</span>
+            </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 pt-4 text-on-surface-variant font-label-sm text-label-sm">
-            <GitHubIconLink href={profile.githubUrl} />
-            <span className="text-surface-container-highest">/</span>
-            <LinkedInIconLink href={profile.linkedinUrl} />
-            <span className="text-surface-container-highest">/</span>
-            <div className="inline-flex items-center gap-1.5 text-outline">
-              <span className="material-symbols-outlined text-base text-secondary">
-                location_on
-              </span>
-              <span>{profile.location}</span>
-            </div>
+          <div className="mt-7 flex items-center gap-4 text-sm text-muted-foreground">
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 transition-colors hover:text-ice"
+            >
+              <FaGithub className="h-4 w-4" />
+              <span>GitHub</span>
+            </a>
+            <span className="text-border">•</span>
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 transition-colors hover:text-ice"
+            >
+              <FaLinkedin className="h-4 w-4" />
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
 
-        {/* Right Column: Profile Card with Stats */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[380px]">
-            <div className="relative rounded-2xl bg-surface-container-low p-3 shadow-xl border border-outline-variant/30">
-              <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-surface-container-highest">
-                <img
-                  alt={profile.fullName}
-                  className="w-full h-full object-cover object-[center_35%] grayscale-[15%] contrast-105 hover:scale-105 transition-transform duration-500"
-                  src={avatarSrc}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent opacity-60"></div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-lg bg-surface-dim/80 backdrop-blur-md border border-outline-variant/20">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-secondary"></span>
-                    <span className="font-label-sm text-label-sm text-on-surface">
-                      {profile.university} • {profile.graduationYear}
-                    </span>
-                  </div>
-                </div>
-              </div>
+        <div className="relative mx-auto w-full max-w-80">
+          <div
+            className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248_/_0.32),transparent)]"
+            aria-hidden="true"
+          />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-white/80 bg-card shadow-frost-lg ring-1 ring-sky-200/70">
+            <img
+              src={profile.avatarUrl}
+              alt={`Portrait of ${profile.fullName}`}
+              className="h-full w-full object-cover"
+            />
 
-              {/* 2 Stats Grid */}
-              <div className="grid grid-cols-2 gap-2 mt-3 text-center">
-                <div className="p-2.5 rounded-lg bg-surface-container border border-outline-variant/20">
-                  <span className="block font-label-sm text-label-sm text-outline">
-                    GPA
-                  </span>
-                  <span className="font-code-inline text-body-md font-semibold text-secondary">
-                    {profile.ipk}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-lg bg-surface-container border border-outline-variant/20">
-                  <span className="block font-label-sm text-label-sm text-outline">
-                    AVAILABILITY
-                  </span>
-                  <span className="font-code-inline text-body-md font-semibold text-on-surface">
-                    {profile.workPreference}
-                  </span>
-                </div>
+            <dl className="absolute inset-x-3 bottom-3 grid grid-cols-2 divide-x divide-sky-200/70 rounded-xl border border-white/80 bg-white/75 shadow-frost backdrop-blur-md">
+              <div className="flex flex-col gap-0.5 px-3.5 py-3">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-ice">
+                  GPA
+                </dt>
+                <dd className="font-heading text-sm font-semibold text-foreground">
+                  {profile.ipk}
+                </dd>
+                <dd className="text-xs text-muted-foreground">
+                  (Magna Cum Laude)
+                </dd>
               </div>
-            </div>
+              <div className="flex flex-col gap-0.5 px-3.5 py-3">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-ice">
+                  University
+                </dt>
+                <dd className="font-heading text-sm font-semibold text-foreground">
+                  UNIKOM
+                </dd>
+                <dd className="text-xs text-muted-foreground">
+                  ({profile.graduationYear})
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}

@@ -1,37 +1,33 @@
-import React from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Experience } from './components/Experience';
-import { Certificates } from './components/Certificates';
 import { About } from './components/About';
+import { Certificates } from './components/Certificates';
 import { Contact } from './components/Contact';
+import { Education } from './components/Education';
+import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { Navbar } from './components/Navbar';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
+import { Snowfall } from './components/Snowfall';
 
-export const App: React.FC = () => {
+export function App() {
   return (
-    <div className="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
-      {/* Navigation Header */}
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-muted-foreground antialiased">
+      <Snowfall />
       <Navbar />
-
-      {/* Main Content Sections */}
-      <main className="w-full pt-16 bg-background flex-1 max-w-[1200px] mx-auto px-gutter-mobile md:px-gutter">
-        <div className="flex flex-col w-full">
-          <Hero />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Certificates />
-          <About />
-          <Contact />
-        </div>
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Certificates />
+        <Contact />
       </main>
-
-      {/* Footer */}
       <Footer />
     </div>
   );
-};
+}
 
 export default App;

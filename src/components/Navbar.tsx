@@ -1,158 +1,167 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { LuChevronDown, LuDownload, LuMenu, LuSnowflake, LuX } from 'react-icons/lu';
 import { portfolioData } from '../data/portfolioData';
 
 const navLinks = [
-  { label: 'Home', href: '#home', id: 'home' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Experience', href: '#experience', id: 'experience' },
-  { label: 'Certificates', href: '#certificates', id: 'certificates' },
-  { label: 'About', href: '#about', id: 'about' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const { profile } = portfolioData;
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
-      for (let i = navLinks.length - 1; i >= 0; i--) {
-        const section = document.getElementById(navLinks[i].id);
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navLinks[i].id);
-          break;
-        }
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setCvOpen(false);
       }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleNavClick = (id: string) => {
-    setActiveSection(id);
-    setMobileMenuOpen(false);
-  };
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.25)]">
-      <div className="h-16 max-w-[1200px] mx-auto px-gutter-mobile md:px-gutter flex items-center justify-between">
-        {/* Brand / Logo */}
-        <div className="flex items-center gap-space-md">
-          <a
-            className="flex items-center gap-space-xs group rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dim"
-            href="#home"
-            onClick={() => handleNavClick('home')}
-          >
-            <div className="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/50 flex items-center justify-center font-label-md text-label-md text-primary group-hover:border-primary transition-colors">
-              {profile.initials}
-            </div>
-            <div className="flex flex-col">
-              <span className="font-headline-sm text-body-md font-semibold tracking-tight text-on-surface group-hover:text-primary transition-colors">
-                {profile.fullName}, {profile.degree}
-              </span>
-              <span className="font-label-sm text-label-sm text-outline">
-                Informatics Engineer • Portfolio
-              </span>
-            </div>
-          </a>
-        </div>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-space-md">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                aria-current={isActive ? 'page' : undefined}
-                className={
-                  isActive
-                    ? 'transition-colors text-primary font-medium bg-surface-container-highest/60 rounded px-2.5 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface-dim text-body-sm font-body-sm'
-                    : 'font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface px-2.5 py-1 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface-dim'
-                }
-                href={link.href}
-                onClick={() => handleNavClick(link.id)}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Right CTA / Status / Avatar */}
-        <div className="flex items-center gap-space-sm">
-          {profile.openToRoles && (
-            <div className="hidden sm:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/40">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              <span className="font-label-sm text-label-sm text-on-surface-variant">
-                Open to Work
-              </span>
-            </div>
-          )}
-
-          <a
-            className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dim"
-            href="#contact"
-            onClick={() => handleNavClick('contact')}
-          >
-            Contact Me
-          </a>
-
-          <img
-            alt={profile.fullName}
-            className="w-8 h-8 rounded-full object-cover object-[center_35%] border border-outline-variant/60 ml-space-xs"
-            src={profile.avatarUrl.replace(/^\/public\//, '/')}
-          />
-
-          {/* Mobile drawer toggle */}
-          <button
-            aria-label="Toggle Menu"
-            className="lg:hidden flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded bg-surface-container text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dim cursor-pointer"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            type="button"
-          >
-            <span className="material-symbols-outlined text-xl">
-              {mobileMenuOpen ? 'close' : 'menu'}
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#"
+          className="flex items-center gap-2.5"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-200/70 bg-sky-50 text-sky-600">
+            <LuSnowflake className="h-4 w-4" />
+          </span>
+          <span className="hidden flex-col sm:flex">
+            <span className="font-heading text-sm font-bold leading-tight text-[#0F172A]">
+              Salman Faris Alhaitami, S.Kom.
             </span>
-          </button>
-        </div>
-      </div>
+            <span className="text-[11px] font-medium leading-tight text-[#475569]">
+              Informatics Engineer • Portfolio
+            </span>
+          </span>
+        </a>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-surface-dim/95 backdrop-blur-2xl border-b border-outline-variant/30 px-gutter-mobile py-space-md flex flex-col gap-space-sm animate-in fade-in duration-200">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
-              key={link.id}
-              className={`px-space-md py-2 text-body-md rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                activeSection === link.id
-                  ? 'text-primary bg-surface-container font-medium'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
-              }`}
+              key={link.href}
               href={link.href}
-              onClick={() => handleNavClick(link.id)}
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-sky-100/80 hover:text-[#0369A1]"
             >
               {link.label}
             </a>
           ))}
-          <div className="pt-2 border-t border-outline-variant/30 flex items-center justify-between">
-            <span className="font-label-sm text-label-sm text-secondary flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              Open to Work
-            </span>
-            <a
-              className="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-body-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dim"
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <div className="relative hidden sm:block" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setCvOpen((prev) => !prev)}
+              aria-expanded={cvOpen}
+              aria-haspopup="menu"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm transition-colors hover:border-sky-200 hover:bg-accent/60 hover:text-accent-foreground"
             >
-              Contact Me
-            </a>
+              <LuDownload className="h-3.5 w-3.5 text-ice" />
+              <span>Download CV</span>
+              <LuChevronDown
+                className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${
+                  cvOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {cvOpen ? (
+              <div
+                role="menu"
+                className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200/90 bg-white/95 p-1.5 shadow-frost-lg backdrop-blur-md"
+              >
+                <a
+                  role="menuitem"
+                  href={portfolioData.profile.cvUrlEn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setCvOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent/70 hover:text-accent-foreground"
+                >
+                  <LuDownload className="h-3.5 w-3.5 text-ice" />
+                  <span>CV - English (PDF)</span>
+                </a>
+                <a
+                  role="menuitem"
+                  href={portfolioData.profile.cvUrlId}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setCvOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent/70 hover:text-accent-foreground"
+                >
+                  <LuDownload className="h-3.5 w-3.5 text-ice" />
+                  <span>CV - Indonesia (PDF)</span>
+                </a>
+              </div>
+            ) : null}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-white p-2 text-foreground transition-colors hover:bg-surface md:hidden"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <LuX className="h-5 w-5" /> : <LuMenu className="h-5 w-5" />}
+          </button>
         </div>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          className="border-t border-border bg-white/95 px-4 py-4 backdrop-blur-md md:hidden"
+          aria-label="Mobile navigation"
+        >
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-ice"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="mt-2 flex gap-2 border-t border-border pt-3">
+              <a
+                href={portfolioData.profile.cvUrlEn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-foreground"
+              >
+                <LuDownload className="h-3.5 w-3.5 text-ice" />
+                CV - English (PDF)
+              </a>
+              <a
+                href={portfolioData.profile.cvUrlId}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-foreground"
+              >
+                <LuDownload className="h-3.5 w-3.5 text-ice" />
+                CV - Indonesia (PDF)
+              </a>
+            </div>
+          </div>
+        </nav>
       )}
     </header>
   );
-};
+}

@@ -1,70 +1,54 @@
-import React from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { getSkillIcon } from '../data/skillIcons';
+import { portfolioData } from "../data/portfolioData";
+import { getSkillIcon } from "../data/skillIcons";
+import { SectionHeading } from "./SectionHeading";
 
-export const Skills: React.FC = () => {
-  const { skills } = portfolioData;
-
+export function Skills() {
   return (
-    <section className="py-20 scroll-mt-20" id="skills">
-      {/* Section Header */}
-      <div className="flex flex-col space-y-2 mb-12">
-        <div className="inline-flex items-center gap-2 font-label-sm text-label-sm text-primary uppercase tracking-widest">
-          <span className="material-symbols-outlined text-sm">memory</span>
-          <span>Competencies &amp; Tech Stack</span>
-        </div>
-        <h2 className="font-headline-lg text-headline-lg tracking-tight text-on-surface">
-          Technical Skills & Tools.
-        </h2>
-        <p className="font-body-md text-body-md text-on-surface-variant max-w-xl">
-          A versatile skill set built through data science projects, research, and web application development.
-        </p>
-      </div>
+    <section
+      id="skills"
+      className="border-b border-border bg-background py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="skills-heading"
+          eyebrow="Technical Stack"
+          title="Skills & Technologies"
+          description="Core languages, frameworks, and data tools I use to build scalable web applications and machine learning systems."
+        />
 
-      {/* Grid of Skill Disciplines */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {skills.map((category) => (
-          <div
-            key={category.id}
-            className={`rounded-xl bg-surface-container p-6 shadow-sm hover:bg-surface-container-high transition-all flex flex-col justify-between border border-outline-variant/20 ${
-              category.colSpan ? category.colSpan : ''
-            }`}
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-headline-sm text-headline-sm text-on-surface font-medium">
-                  {category.title}
-                </span>
-                <span className="material-symbols-outlined text-primary text-xl">
-                  {category.icon}
-                </span>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
+          {portfolioData.skills.map((group, idx) => {
+            const colSpanClass = idx < 3 ? "md:col-span-2" : "md:col-span-3";
+            return (
+              <div
+                key={group.id}
+                className={`${colSpanClass} rounded-2xl border border-border bg-white/75 p-6 shadow-frost backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_1px_2px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(2_132_199/0.28)]`}
+              >
+                <h3 className="font-heading text-base font-semibold text-foreground">
+                  {group.title}
+                </h3>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {group.description}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => {
+                    const icon = getSkillIcon(skill.name);
+                    return (
+                      <span
+                        key={skill.name}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-surface/80 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-sky-200 hover:bg-accent/60"
+                      >
+                        {icon ? <span className="text-ice">{icon}</span> : null}
+                        <span>{skill.name}</span>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="font-body-sm text-body-sm text-outline mb-6">
-                {category.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill, index) => {
-                const icon = getSkillIcon(skill.name);
-              
-                return (
-                  <span
-                    key={index}
-                    className="group relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/20 hover:bg-outline-variant/15 hover:border-outline-variant/60 transition-colors duration-200"
-                    title={skill.name}
-                  >
-                    <span className="text-on-surface-variant text-[15px] flex-shrink-0 flex items-center">
-                      {icon}
-                    </span>
-                    <span>{skill.name}</span>
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
-};
+}
