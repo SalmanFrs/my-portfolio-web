@@ -11,7 +11,7 @@ A modern, responsive personal portfolio website showcasing data science pipeline
 🔗 **Live Demo:** [https://salman-portfolio-web.vercel.app/](https://salman-portfolio-web.vercel.app/)  
 📁 **Repository:** [https://github.com/SalmanFrs/my-portfolio-web](https://github.com/SalmanFrs/my-portfolio-web)
 
-![Portfolio Preview](public/images/my-portfolio-web.png)
+![Portfolio Preview](public/images/my-portfolio-web.png?v=2)
 
 ---
 
@@ -36,16 +36,16 @@ A modern, responsive personal portfolio website showcasing data science pipeline
 
 ## 🛠️ Technology Stack
 
-| Category                  | Technology                                                                                                              | Description                                               |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Frontend Framework**    | [React 19](https://react.dev/)                                                                                          | Component-based user interface library                    |
-| **Language**              | [TypeScript](https://www.typescriptlang.org/)                                                                           | Typed JavaScript for improved code maintainability        |
-| **Build Tool**            | [Vite 8](https://vite.dev/)                                                                                             | Fast development server and production bundler            |
-| **Styling**               | [Tailwind CSS v3](https://tailwindcss.com/)                                                                             | Utility-first CSS framework with customized design tokens |
+| Category                  | Technology                                                                                                                  | Description                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Frontend Framework**    | [React 19](https://react.dev/)                                                                                              | Component-based user interface library                    |
+| **Language**              | [TypeScript](https://www.typescriptlang.org/)                                                                               | Typed JavaScript for improved code maintainability        |
+| **Build Tool**            | [Vite 8](https://vite.dev/)                                                                                                 | Fast development server and production bundler            |
+| **Styling**               | [Tailwind CSS v3](https://tailwindcss.com/)                                                                                 | Utility-first CSS framework with customized design tokens |
 | **Typography**            | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) & [Inter](https://fonts.google.com/specimen/Inter) | Sans-serif typography (headings & body)                   |
-| **Icons**                 | [react-icons](https://react-icons.github.io/react-icons/)                                                               | Brand & UI icons (Fi, Lu, Si, Fa6)                        |
-| **Linter & Code Quality** | [oxlint](https://oxc.rs/)                                                                                               | JavaScript and TypeScript linting                         |
-| **Deployment**            | [Vercel](https://vercel.com/)                                                                                           | Website hosting and deployment                            |
+| **Icons**                 | [react-icons](https://react-icons.github.io/react-icons/)                                                                   | Brand & UI icons (Fi, Lu, Si, Fa6)                        |
+| **Linter & Code Quality** | [oxlint](https://oxc.rs/)                                                                                                   | JavaScript and TypeScript linting                         |
+| **Deployment**            | [Vercel](https://vercel.com/)                                                                                               | Website hosting and deployment                            |
 
 ---
 
@@ -180,7 +180,7 @@ Install [Node.js](https://nodejs.org/) and npm. Use a Node.js version compatible
    npm run resize-images
    ```
 
-   > *(Requires Python 3 & Pillow: `pip install Pillow`)*
+   > _(Requires Python 3 & Pillow: `pip install Pillow`)_
 
 ---
 
