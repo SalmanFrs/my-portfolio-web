@@ -20,13 +20,17 @@ A modern, responsive personal portfolio website showcasing data science pipeline
 - **Data-Driven Architecture:** Profile information, project details, work experience, certifications, and technical skills are centralized in `src/data/portfolioData.ts`, making content easier to update and maintain.
 - **Category Filtering & Dynamic Context:** Compact pill-style category filter (`All`, `Data & ML`, `Web Development`) in the Projects section with dynamic section descriptions and accessible `aria-pressed` states.
 - **Interactive Project Carousel:** Responsive 16:9 project image carousels with smooth transitions, 5-second auto-slide, pause-on-hover/focus, keyboard arrow navigation (`Left`/`Right`), and support for `prefers-reduced-motion`.
+- **Subtle Falling Snow Animation:** A signature ambient effect — 28 deterministic GPU-accelerated particles with radial gradients, horizontal drift, and full `prefers-reduced-motion: reduce` support (completely hidden when reduced motion is preferred).
 - **Accessible & Human-Centric UI:**
   - Keyboard focus indicators using `focus-visible` for interactive buttons and links.
   - Touch-friendly interactive elements with minimum 44 × 44 px tap targets where applicable.
   - Color contrast designed with readability and accessibility in mind.
-- **Engineered Dark Aesthetics:** A custom dark theme using a curated palette (`#051424` background, periwinkle `#c0c1ff` primary, and soft blue `#adc6ff` secondary), paired with Geist sans-serif and JetBrains Mono typography.
-- **Certificate Showcase:** Dedicated certificate cards with certificate images, issuer information, dates, credential IDs, and verification links when available.
-- **Instant Actions:** CV download, a "Copy Email" button with clipboard feedback, and smooth section navigation with scroll-spy.
+  - Smooth scrolling with `scroll-padding-top` for fixed navbar anchor offset (disabled under `prefers-reduced-motion: reduce`).
+- **Frost & Ice Design System (Arctic Minimalism):** A custom light-mode-only design system with a curated palette (`#F8FAFC` glacial white background, `#F1F5F9` ice-tinted surfaces, `#0F172A`/`#475569` slate text, `#0284C7`/`#38BDF8` glacial cyan accents), frosted glass cards (`bg-white/75 backdrop-blur-md`), subtle frost grid background, and elevation shadows.
+- **Typography:** **Plus Jakarta Sans** for headings, **Inter** for body text — both loaded via Google Fonts with `font-display: swap`.
+- **Certificate Showcase:** Dedicated certificate cards with certificate images, issuer information, dates, credential IDs, and verification links when available. Supports multi-image certificates (e.g., BNSP CADS).
+- **Instant Actions:** CV download (Indonesian & English versions), a "Copy Email" button with clipboard feedback, and smooth section navigation with scroll-spy.
+- **Mobile Overflow Prevention:** `overflow-x-hidden` on root/sections, `min-w-0` on flex/grid children containing long text/URLs, and fixed overlays use `overflow-hidden` + `pointer-events-none`.
 
 ---
 
@@ -38,8 +42,8 @@ A modern, responsive personal portfolio website showcasing data science pipeline
 | **Language**              | [TypeScript](https://www.typescriptlang.org/)                                                                           | Typed JavaScript for improved code maintainability        |
 | **Build Tool**            | [Vite 8](https://vite.dev/)                                                                                             | Fast development server and production bundler            |
 | **Styling**               | [Tailwind CSS v3](https://tailwindcss.com/)                                                                             | Utility-first CSS framework with customized design tokens |
-| **Typography**            | [Geist](https://vercel.com/font) & [JetBrains Mono](https://www.jetbrains.com/lp/mono/)                                 | Sans-serif and monospace typography                       |
-| **Icons**                 | [Material Symbols Outlined](https://fonts.google.com/icons) & [React Icons](https://react-icons.github.io/react-icons/) | Interface icons and brand icons                           |
+| **Typography**            | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) & [Inter](https://fonts.google.com/specimen/Inter) | Sans-serif typography (headings & body)                   |
+| **Icons**                 | [react-icons](https://react-icons.github.io/react-icons/)                                                               | Brand & UI icons (Fi, Lu, Si, Fa6)                        |
 | **Linter & Code Quality** | [oxlint](https://oxc.rs/)                                                                                               | JavaScript and TypeScript linting                         |
 | **Deployment**            | [Vercel](https://vercel.com/)                                                                                           | Website hosting and deployment                            |
 
@@ -58,15 +62,24 @@ my-portfolio-web/
 │   └── images/
 │       ├── certifications/
 │       │   ├── BNSP - Certified Associate Data Scientist 1.png
+│       │   ├── BNSP - Certified Associate Data Scientist 2.png
 │       │   ├── CCNA Introduction to Networks.png
-│       │   └── ... (certificate previews)
+│       │   ├── Code Generation and Optimization Using IBM Granite.png
+│       │   ├── Fundamental Algoritma Coding Studio.png
+│       │   ├── Gemini Certified Student University.png
+│       │   └── TOEFL Language Center UNIKOM.png
 │       ├── australia-bushfire-dashboard.png
 │       ├── brin-anomaly.png
+│       ├── brin-dashboard.png
+│       ├── fate-series.png
+│       ├── hoyoverse.png
 │       ├── image-toolkit.png
 │       ├── invtrack-dashboard.png
 │       ├── kariertrack-dashboard.png
+│       ├── mini-blog-ibm.png
 │       ├── my-portfolio-web.png
-│       └── ... (project screenshots)
+│       ├── pothole-classification.png
+│       └── pothole-interface.png
 ├── scripts/
 │   └── resize-images.py
 ├── src/
@@ -74,14 +87,16 @@ my-portfolio-web/
 │   │   ├── About.tsx
 │   │   ├── Certificates.tsx
 │   │   ├── Contact.tsx
+│   │   ├── Education.tsx
 │   │   ├── Experience.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Hero.tsx
 │   │   ├── ImageModal.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── Projects.tsx
+│   │   ├── SectionHeading.tsx
 │   │   ├── Skills.tsx
-│   │   └── SocialIcons.tsx
+│   │   └── Snowfall.tsx
 │   ├── data/
 │   │   ├── portfolioData.ts
 │   │   └── skillIcons.tsx
@@ -93,11 +108,14 @@ my-portfolio-web/
 │   └── main.tsx
 ├── .gitignore
 ├── .oxlintrc.json
+├── AGENTS.md
+├── DESIGN.md
 ├── index.html
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
 ├── postcss.config.js
+├── README.md
 ├── tailwind.config.js
 ├── tsconfig.app.json
 ├── tsconfig.json
@@ -166,6 +184,29 @@ Install [Node.js](https://nodejs.org/) and npm. Use a Node.js version compatible
 
 ---
 
+## 🎨 Design System (Frost & Ice)
+
+The project follows the **Frost & Ice** (Arctic Minimalism) design system defined in `DESIGN.md`. Key principles:
+
+- **Light Mode Only:** Strictly `color-scheme: light`. No dark mode or neon-purple gradients.
+- **Color Palette:**
+  - `--background`: `#F8FAFC` (glacial white)
+  - `--surface`: `#F1F5F9` (ice-tinted sections)
+  - `--card`: `#FFFFFF` with frosted glass variant (`bg-white/75 backdrop-blur-md`)
+  - `--foreground`: `#0F172A` (primary slate)
+  - `--muted-foreground`: `#475569` (secondary slate)
+  - `--ice`: `#0284C7` (primary glacial cyan)
+  - `--ice-soft`: `#38BDF8` (soft glacial cyan)
+  - `--accent`: `#E0F2FE` (light ice-blue)
+  - `--accent-foreground`: `#0369A1` (deep ice-blue)
+  - `--border`: `#E2E8F0` (crisp dividers)
+  - `--ring`: `#38BDF8` (focus rings)
+- **Typography:** Plus Jakarta Sans (headings) + Inter (body)
+- **Signature Elements:** Frosted profile frame (4:5 aspect, radial halo, glass badge), frost grid background, snowfall animation
+- **Accessibility:** All animations respect `prefers-reduced-motion: reduce`
+
+---
+
 ## 📝 Customization Guide
 
 Portfolio content is managed in `src/data/portfolioData.ts`, with related TypeScript interfaces defined in `src/types/portfolio.ts`.
@@ -221,7 +262,7 @@ profile: {
 
 Place certificate images in `public/images/certifications/`, then update the certificate data in `src/data/portfolioData.ts`.
 
-Include the available details, such as the certificate name, issuer, issue date, credential ID, image path, and official credential URL. Only include a verification link when a genuine link is available.
+Include the available details, such as the certificate name, issuer, issue date, credential ID, image path (or `imagesUrl` array for multi-page certificates), and official credential URL. Only include a verification link when a genuine link is available.
 
 ---
 

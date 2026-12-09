@@ -350,7 +350,7 @@ export const portfolioData: PortfolioData = {
       role: "Data Science Intern",
       organization:
         "Badan Riset dan Inovasi Nasional (BRIN), Research Center for Space",
-      period: "October 2025 - December 2025",
+      period: "Oct 2025 - Dec 2025",
       location: "Bandung, West Java, Indonesia",
       accentColor: "primary",
       bullets: [
@@ -367,7 +367,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-6",
       issuer: "Coding Studio",
       name: "Fundamental Algoritma",
-      issuedYear: "Issued October 2026",
+      issuedYear: "Issued Oct 2026",
       accentColor: "primary",
       imageUrl: "images/certifications/Fundamental Algoritma Coding Studio.png",
       credentialUrl: "https://member.codingstudio.id/certificate/O1KmWz8kca",
@@ -377,7 +377,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-5",
       issuer: "Google for Education",
       name: "Gemini Certified Student - University",
-      issuedYear: "Issued August 2026 - Expires August 2029",
+      issuedYear: "Issued Aug 2026 - Expires Aug 2029",
       accentColor: "secondary",
       imageUrl: "images/certifications/Gemini Certified Student University.png",
       credentialUrl:
@@ -388,7 +388,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-4",
       issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
       name: "Certified Associate Data Scientist (CADS)",
-      issuedYear: "Issued March 2026 - Expires March 2029",
+      issuedYear: "Issued Mar 2026 - Expires Mar 2029",
       accentColor: "primary",
       imagesUrl: [
         "images/certifications/BNSP - Certified Associate Data Scientist 1.png",
@@ -400,7 +400,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-3",
       issuer: "Universitas Komputer Indonesia (UNIKOM)",
       name: "TOEFL: Language Center UNIKOM",
-      issuedYear: "Issued November 2025 - Expires November 2027",
+      issuedYear: "Issued Nov 2025 - Expires Nov 2027",
       accentColor: "secondary",
       imageUrl: "images/certifications/TOEFL Language Center UNIKOM.png",
       credentialId: "11.25.05003",
@@ -409,7 +409,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-2",
       issuer: "IBM",
       name: "Code Generation and Optimization Using IBM Granite",
-      issuedYear: "Issued September 2025",
+      issuedYear: "Issued Sep 2025",
       accentColor: "primary",
       imageUrl:
         "images/certifications/Code Generation and Optimization Using IBM Granite.png",
@@ -421,7 +421,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-1",
       issuer: "Cisco",
       name: "CCNA: Introduction to Networks",
-      issuedYear: "Issued February 2024",
+      issuedYear: "Issued Feb 2024",
       accentColor: "secondary",
       imageUrl: "images/certifications/CCNA Introduction to Networks.png",
       credentialUrl:

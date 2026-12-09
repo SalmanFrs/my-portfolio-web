@@ -60,7 +60,7 @@ export function Projects() {
             <SectionHeading
               id="projects-heading"
               eyebrow="Projects"
-              title="Selected work."
+              title="Selected Projects"
               description={projectFilterDescriptions[descriptionKey]}
             />
           </div>

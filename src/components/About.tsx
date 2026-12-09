@@ -36,16 +36,16 @@ export function About() {
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
-                I am a Magna Cum Laude Informatics Engineering graduate from
-                Universitas Komputer Indonesia with hands-on experience building
-                full-stack web applications, interactive data analytics
-                dashboards, and applied machine learning pipelines.
+                I am an Informatics Engineering graduate from Universitas
+                Komputer Indonesia (UNIKOM) who enjoys working across the entire
+                problem, from designing structured databases and responsive web
+                interfaces to building analytical dashboards and computer vision
+                models.
               </p>
               <p>
-                My work spans modern TypeScript and React frontends,
-                Python-based data science workflows, and computer vision
-                systems—translating complex datasets and computational models
-                into clean, reliable, user-ready products.
+                My work sits at the intersection of software engineering and
+                data science, turning raw datasets and computational algorithms
+                into clear, reliable, and practical digital products.
               </p>
             </div>
 

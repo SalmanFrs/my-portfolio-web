@@ -45,7 +45,7 @@ export function Contact() {
               <SectionHeading
                 id="contact-heading"
                 eyebrow="Contact"
-                title="Let's build something clear."
+                title="Let's Build Something Clear"
                 description="Open to full-time roles in Full-Stack Web Development, Data Analytics, Data Science, and Applied AI (on-site, hybrid, or remote)."
               />
             </div>

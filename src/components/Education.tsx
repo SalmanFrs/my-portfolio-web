@@ -29,7 +29,8 @@ export function Education() {
         <SectionHeading
           id="education-heading"
           eyebrow="Education"
-          title="Academic foundation."
+          title="Academic Foundation"
+          description="My academic journey and relevant coursework in Informatics Engineering."
         />
 
         <div className="rounded-3xl border border-border bg-white/85 p-6 shadow-frost backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_1px_2px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(2_132_199/0.28)] sm:p-8 lg:p-10">
@@ -52,11 +53,11 @@ export function Education() {
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <LuMapPin className="h-4 w-4 text-ice" />
-                      <span>Bandung, West Java</span>
+                      <span>Bandung, West Java, Indonesia</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <LuCalendar className="h-4 w-4 text-ice" />
-                      <span>Oct 2022 – Aug 2026</span>
+                      <span>Oct 2022 - Aug 2026</span>
                     </span>
                   </div>
                 </div>

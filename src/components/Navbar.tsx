@@ -1,15 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import { LuChevronDown, LuDownload, LuMenu, LuSnowflake, LuX } from 'react-icons/lu';
-import { portfolioData } from '../data/portfolioData';
+import { useEffect, useRef, useState } from "react";
+import {
+  LuChevronDown,
+  LuDownload,
+  LuMenu,
+  LuSnowflake,
+  LuX,
+} from "react-icons/lu";
+import { portfolioData } from "../data/portfolioData";
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Contact', href: '#contact' },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -26,17 +32,14 @@ export function Navbar() {
         setCvOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#"
-          className="flex items-center gap-2.5"
-        >
+        <a href="#" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-200/70 bg-sky-50 text-sky-600">
             <LuSnowflake className="h-4 w-4" />
           </span>
@@ -45,7 +48,7 @@ export function Navbar() {
               Salman Faris Alhaitami, S.Kom.
             </span>
             <span className="text-[11px] font-medium leading-tight text-[#475569]">
-              Informatics Engineer • Portfolio
+              Informatics Engineering • Portfolio
             </span>
           </span>
         </a>
@@ -75,7 +78,7 @@ export function Navbar() {
               <span>Download CV</span>
               <LuChevronDown
                 className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${
-                  cvOpen ? 'rotate-180' : ''
+                  cvOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
@@ -115,10 +118,16 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex items-center justify-center rounded-lg border border-border bg-white p-2 text-foreground transition-colors hover:bg-surface md:hidden"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <LuX className="h-5 w-5" /> : <LuMenu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <LuX className="h-5 w-5" />
+            ) : (
+              <LuMenu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
