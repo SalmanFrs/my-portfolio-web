@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { FaGithub } from "react-icons/fa6";
 import { LuExternalLink, LuLock, LuMaximize2 } from "react-icons/lu";
+import * as m from "motion/react-m";
 import {
   portfolioData,
   projectFilterDescriptions,
@@ -29,11 +30,34 @@ const projectOrder: Record<string, number> = {
 
 export function Projects() {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [indicatorStyle, setIndicatorStyle] = useState({
+    left: 0,
+    width: 0,
+  });
   const [modalState, setModalState] = useState<{
     images: string[];
     index: number;
     title: string;
   } | null>(null);
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const activeIndex = filterTabs.indexOf(activeTab);
+      const activeBtn = tabRefs.current[activeIndex];
+
+      if (activeBtn) {
+        setIndicatorStyle({
+          left: activeBtn.offsetLeft,
+          width: activeBtn.offsetWidth,
+        });
+      }
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activeTab]);
 
   const filteredProjects = portfolioData.projects
     .filter((project) => {
@@ -69,26 +93,43 @@ export function Projects() {
           </div>
 
           <div
-            className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-border bg-white/85 p-1.5 shadow-frost backdrop-blur-md"
+            className="relative inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-border bg-white/85 p-1.5 shadow-frost backdrop-blur-md"
             role="tablist"
             aria-label="Project categories"
           >
-            {filterTabs.map((tab) => {
+            <m.span
+              aria-hidden="true"
+              initial={false}
+              animate={{
+                x: indicatorStyle.left,
+                width: indicatorStyle.width,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 350,
+                damping: 30,
+              }}
+              className="pointer-events-none absolute bottom-1 top-1 left-0 z-0 rounded-full bg-[#0284C7] shadow-[0_4px_14px_-2px_rgba(2,132,199,0.4)]"
+            />
+            {filterTabs.map((tab, index) => {
               const isActive = activeTab === tab;
               return (
                 <button
                   key={tab}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab)}
-                  className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`relative z-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
                     isActive
-                      ? "bg-[#0284C7] text-white shadow-sm"
-                      : "text-muted-foreground hover:bg-sky-50/80 hover:text-ice"
+                      ? "text-white"
+                      : "text-slate-600 hover:text-[#0284C7]"
                   }`}
                 >
-                  {tab}
+                  <span className="relative z-10">{tab}</span>
                 </button>
               );
             })}
@@ -96,8 +137,14 @@ export function Projects() {
         </div>
 
         <ScrollReveal delay={0.08}>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project: ProjectItem) => {
+        <m.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredProjects.map((project: ProjectItem, index) => {
             const projectImages =
               project.images && project.images.length > 0
                 ? project.images
@@ -109,8 +156,15 @@ export function Projects() {
               project.isPrivate || (!project.githubUrl && !project.liveDemoUrl);
 
             return (
-              <article
+              <m.article
                 key={project.id}
+                initial={{ opacity: 0, y: 22, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.45,
+                  delay: Math.min(index * 0.08, 0.32),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white/75 shadow-frost backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_1px_2px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(2_132_199/0.28)]"
               >
                 {previewImage ? (
@@ -198,10 +252,10 @@ export function Projects() {
                     </div>
                   ) : null}
                 </div>
-              </article>
+              </m.article>
             );
           })}
-        </div>
+        </m.div>
         </ScrollReveal>
       </div>
 
