@@ -1,4 +1,4 @@
-import { LuArrowRight, LuMail, LuMapPin } from "react-icons/lu";
+import { LuArrowRight, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { portfolioData } from "../data/portfolioData";
 
@@ -6,7 +6,7 @@ export function Hero() {
   const { profile } = portfolioData;
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-border bg-background py-14 sm:py-20">
       <div
         className="frost-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -14,16 +14,6 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
         <div className="min-w-0">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-accent/80 px-3.5 py-1 text-xs font-semibold text-accent-foreground">
-            <span className="h-2 w-2 rounded-full bg-ice" />
-            <span>{profile.workPreference}</span>
-            <span className="text-sky-300">•</span>
-            <span className="inline-flex items-center gap-1">
-              <LuMapPin className="h-3 w-3" />
-              {profile.location}
-            </span>
-          </div>
-
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-ice">
             {profile.titleTag}
           </p>
@@ -37,11 +27,15 @@ export function Hero() {
             {profile.headline}
           </p>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {profile.bio}
-          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className="font-medium text-accent-foreground">
+              {profile.workPreference}
+            </span>
+            <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+            <span className="text-muted-foreground">{profile.location}</span>
+          </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-sm font-semibold text-white shadow-frost transition-all duration-200 hover:bg-[#0284C7] hover:shadow-[0_8px_24px_-8px_rgba(2,132,199,0.55)] active:scale-[0.98]"
@@ -94,30 +88,6 @@ export function Hero() {
               className="h-full w-full object-cover"
             />
 
-            <dl className="absolute inset-x-3 bottom-3 grid grid-cols-2 divide-x divide-sky-200/70 rounded-xl border border-white/80 bg-white/75 shadow-frost backdrop-blur-md">
-              <div className="flex flex-col gap-0.5 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-ice">
-                  GPA
-                </dt>
-                <dd className="font-heading text-sm font-semibold text-foreground">
-                  {profile.ipk}
-                </dd>
-                <dd className="text-xs text-muted-foreground">
-                  (Magna Cum Laude)
-                </dd>
-              </div>
-              <div className="flex flex-col gap-0.5 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-ice">
-                  University
-                </dt>
-                <dd className="font-heading text-sm font-semibold text-foreground">
-                  UNIKOM
-                </dd>
-                <dd className="text-xs text-muted-foreground">
-                  ({profile.graduationYear})
-                </dd>
-              </div>
-            </dl>
           </div>
         </div>
       </div>

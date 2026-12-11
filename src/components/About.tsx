@@ -1,8 +1,14 @@
 import { LuLanguages } from "react-icons/lu";
+import { portfolioData } from "../data/portfolioData";
 import { SectionHeading } from "./SectionHeading";
 import { ScrollReveal } from "./ScrollReveal";
 
 const metrics = [
+  {
+    title: "University",
+    subtitle: "Universitas Komputer Indonesia",
+    value: "UNIKOM",
+  },
   {
     title: "GPA",
     subtitle: "Magna Cum Laude",
@@ -12,11 +18,6 @@ const metrics = [
     title: "BNSP Certified",
     subtitle: "Associate Data Scientist",
     value: "CADS",
-  },
-  {
-    title: "Data Science Intern",
-    subtitle: "Badan Riset dan Inovasi Nasional",
-    value: "BRIN",
   },
 ];
 
@@ -39,18 +40,9 @@ export function About() {
             </ScrollReveal>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-              <p>
-                I am an Informatics Engineering graduate from Universitas
-                Komputer Indonesia (UNIKOM) who enjoys working across the entire
-                problem, from designing structured databases and responsive web
-                interfaces to building analytical dashboards and computer vision
-                models.
-              </p>
-              <p>
-                My work sits at the intersection of software engineering and
-                data science, turning raw datasets and computational algorithms
-                into clear, reliable, and practical digital products.
-              </p>
+              {portfolioData.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="mt-7 flex items-center gap-2 border-t border-border pt-5 text-sm text-muted-foreground">

@@ -28,7 +28,6 @@ export const portfolioData: PortfolioData = {
     graduationYear: "2026",
     location: "Karawang, Indonesia",
     openToRoles: true,
-    bio: "Informatics Engineering graduate from Universitas Komputer Indonesia (Magna Cum Laude), specializing in full-stack web applications, Data Science, and Machine Learning pipelines. Experienced in translating complex data insights and computational algorithms into scalable, production-ready digital solutions.",
     ipk: "3.80 / 4.00",
     workPreference: "Open to Work",
     avatarUrl: "/profile.jpg",
@@ -433,8 +432,8 @@ export const portfolioData: PortfolioData = {
   about: {
     heading: "Turning data into insights and ideas into applications.",
     paragraphs: [
-      "I am an Informatics Engineering graduate from Universitas Komputer Indonesia with a strong interest in Data Science and Web Development. Through academic projects, personal projects, and my Data Science internship at BRIN, I have gained hands-on experience in data analysis, machine learning, signal processing, and web application development.",
-      "I enjoy solving practical problems through data-driven approaches and building applications that are functional, maintainable, and user-friendly. I continuously expand my technical skills, explore new technologies, and seek opportunities to apply what I learn to real-world challenges.",
+      "I am an Informatics Engineering graduate from Universitas Komputer Indonesia (UNIKOM) with Magna Cum Laude honors, specializing in full stack web applications, Data Science, and Machine Learning pipelines.",
+      "My work sits at the intersection of software engineering and data intelligence, translating complex datasets, structured databases, and computational algorithms into clear, scalable, and production ready digital products.",
     ],
     specs: [
       { label: "DEGREE", value: "S.Kom. (Informatics Engineering)" },

@@ -81,7 +81,6 @@ export interface PortfolioData {
     graduationYear: string;
     location: string;
     openToRoles: boolean;
-    bio: string;
     gpa?: string;
     ipk?: string;
     workPreference: string;
