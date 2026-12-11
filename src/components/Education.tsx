@@ -6,6 +6,7 @@ import {
 } from "react-icons/lu";
 import { portfolioData } from "../data/portfolioData";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 const coursework = [
   "Data Structures & Algorithms",
@@ -26,13 +27,16 @@ export function Education() {
       className="border-b border-border bg-surface/60 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <SectionHeading
           id="education-heading"
           eyebrow="Education"
           title="Academic Foundation"
           description="My academic journey and relevant coursework in Informatics Engineering."
         />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.08}>
         <div className="rounded-3xl border border-border bg-white/85 p-6 shadow-frost backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-[0_1px_2px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(2_132_199/0.28)] sm:p-8 lg:p-10">
           <div className="flex items-start gap-4 sm:gap-5">
             {/* Ikon Topi Wisuda di Kiri */}
@@ -106,6 +110,7 @@ export function Education() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

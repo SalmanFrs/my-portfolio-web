@@ -1,5 +1,6 @@
 import { LuLanguages } from "react-icons/lu";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 const metrics = [
   {
@@ -26,13 +27,16 @@ export function About() {
       className="border-b border-border bg-surface/60 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal delay={0.08}>
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="min-w-0">
+            <ScrollReveal>
             <SectionHeading
               id="about-heading"
               eyebrow="About"
               title="Bridging Software Engineering & Data Intelligence"
             />
+            </ScrollReveal>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
@@ -83,6 +87,7 @@ export function About() {
             ))}
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

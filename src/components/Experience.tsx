@@ -1,6 +1,7 @@
 import { LuBriefcase, LuCalendar } from "react-icons/lu";
 import { portfolioData } from "../data/portfolioData";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 const brinTechStack = [
   "Python",
@@ -19,13 +20,16 @@ export function Experience() {
       className="border-b border-border bg-surface/60 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <SectionHeading
           id="experience-heading"
           eyebrow="Experience"
           title="Where I've Applied It"
           description="My professional experiences and key contributions."
         />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.08}>
         <div className="relative space-y-6">
           {portfolioData.experiences.map((exp) => (
             <div
@@ -89,6 +93,7 @@ export function Experience() {
             </div>
           ))}
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

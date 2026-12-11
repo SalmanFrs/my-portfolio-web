@@ -8,6 +8,7 @@ import {
 import type { ProjectItem } from "../types/portfolio";
 import { ImageModal } from "./ImageModal";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 type FilterTab = "All" | "Web Development" | "Data & AI";
 
@@ -57,12 +58,14 @@ export function Projects() {
         {/* Header Kiri + Segmented Filter Pill Kanan */}
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0 [&>div]:mb-0">
+            <ScrollReveal>
             <SectionHeading
               id="projects-heading"
               eyebrow="Projects"
               title="Selected Projects"
               description={projectFilterDescriptions[descriptionKey]}
             />
+            </ScrollReveal>
           </div>
 
           <div
@@ -92,6 +95,7 @@ export function Projects() {
           </div>
         </div>
 
+        <ScrollReveal delay={0.08}>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project: ProjectItem) => {
             const projectImages =
@@ -198,6 +202,7 @@ export function Projects() {
             );
           })}
         </div>
+        </ScrollReveal>
       </div>
 
       {modalState ? (

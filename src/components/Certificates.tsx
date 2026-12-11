@@ -3,6 +3,7 @@ import { LuAward, LuExternalLink, LuMaximize2 } from 'react-icons/lu';
 import { portfolioData } from '../data/portfolioData';
 import { ImageModal } from './ImageModal';
 import { SectionHeading } from './SectionHeading';
+import { ScrollReveal } from './ScrollReveal';
 
 export function Certificates() {
   const [modalState, setModalState] = useState<{
@@ -14,13 +15,16 @@ export function Certificates() {
   return (
     <section id="certifications" className="border-b border-border bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <SectionHeading
           id="certifications-heading"
           eyebrow="Credentials"
           title="Certifications & Training"
           description="Verified industry certifications in AI, data science, algorithms, and software engineering."
         />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.08}>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {portfolioData.certifications.map((cert) => {
             const certImages =
@@ -93,6 +97,7 @@ export function Certificates() {
             );
           })}
         </div>
+        </ScrollReveal>
       </div>
 
       {modalState ? (

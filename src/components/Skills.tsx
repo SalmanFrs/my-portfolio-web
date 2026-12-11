@@ -1,6 +1,7 @@
 import { portfolioData } from "../data/portfolioData";
 import { getSkillIcon } from "../data/skillIcons";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function Skills() {
   return (
@@ -9,13 +10,16 @@ export function Skills() {
       className="border-b border-border bg-background py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <SectionHeading
           id="skills-heading"
           eyebrow="Technical Stack"
           title="Skills & Technologies"
           description="Core languages, frameworks, and data tools I use to build scalable web applications and machine learning systems."
         />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.08}>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
           {portfolioData.skills.map((group, idx) => {
             const colSpanClass = idx < 3 ? "md:col-span-2" : "md:col-span-3";
@@ -48,6 +52,7 @@ export function Skills() {
             );
           })}
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

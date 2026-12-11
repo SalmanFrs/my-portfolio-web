@@ -10,6 +10,7 @@ import {
 } from "react-icons/lu";
 import { portfolioData } from "../data/portfolioData";
 import { SectionHeading } from "./SectionHeading";
+import { ScrollReveal } from "./ScrollReveal";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
@@ -92,16 +93,19 @@ export function Contact() {
   return (
     <section id="contact" className="bg-surface/60 py-16 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <ScrollReveal delay={0.08}>
         <div className="grid gap-10 overflow-hidden rounded-3xl border border-border bg-white/85 p-5 shadow-frost backdrop-blur-md sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
           {/* Kolom Kiri: Heading + Kotak Email & Copy + Sosial Media */}
           <div className="flex min-w-0 flex-col justify-between gap-7">
             <div className="min-w-0 [&>div]:mb-0">
+              <ScrollReveal>
               <SectionHeading
                 id="contact-heading"
                 eyebrow="Contact"
                 title="Let's build something clear."
                 description="Open to full-time roles in Full-Stack Web Development, Data Analytics, Data Science, and Applied AI (on-site, hybrid, or remote)."
               />
+              </ScrollReveal>
             </div>
 
             <div className="min-w-0 space-y-5">
@@ -286,6 +290,7 @@ export function Contact() {
             </button>
           </form>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
