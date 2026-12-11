@@ -69,68 +69,66 @@ export function Projects() {
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         {/* Header Kiri + Segmented Filter Pill Kanan */}
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 [&>div]:mb-0">
             <ScrollReveal>
-            <SectionHeading
-              id="projects-heading"
-              eyebrow="Projects"
-              title="Selected Projects"
-              description={projectFilterDescriptions[descriptionKey]}
-            />
+              <SectionHeading
+                id="projects-heading"
+                eyebrow="Projects"
+                title="Selected Projects"
+                description={projectFilterDescriptions[descriptionKey]}
+              />
             </ScrollReveal>
           </div>
 
-          <div
-            className="relative inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-border bg-white/85 p-1.5 shadow-frost backdrop-blur-md"
-            role="tablist"
-            aria-label="Project categories"
-          >
-            <m.span
-              aria-hidden="true"
-              initial={false}
-              animate={{
-                x: indicatorStyle.left,
-                width: indicatorStyle.width,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 350,
-                damping: 30,
-              }}
-              className="pointer-events-none absolute bottom-1 top-1 left-0 z-0 rounded-full bg-[#0284C7] shadow-[0_4px_14px_-2px_rgba(2,132,199,0.4)]"
-            />
-            {filterTabs.map((tab, index) => {
-              const isActive = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  ref={(element) => {
-                    tabRefs.current[index] = element;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab)}
-                  className={`relative z-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
-                    isActive
-                      ? "text-white"
-                      : "text-slate-600 hover:text-[#0284C7]"
-                  }`}
-                >
-                  <span className="relative z-10">{tab}</span>
-                </button>
-              );
-            })}
-          </div>
+          <ScrollReveal>
+            <div
+              className="relative inline-flex w-fit max-w-full shrink-0 items-center gap-1 rounded-2xl border border-border bg-white/85 p-1.5 shadow-frost backdrop-blur-md"
+              role="tablist"
+              aria-label="Project categories"
+            >
+              <m.span
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                  x: indicatorStyle.left,
+                  width: indicatorStyle.width,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 350,
+                  damping: 30,
+                }}
+                className="pointer-events-none absolute bottom-1 top-1 left-0 z-0 rounded-full bg-[#0284C7] shadow-[0_4px_14px_-2px_rgba(2,132,199,0.4)]"
+              />
+              {filterTabs.map((tab, index) => {
+                const isActive = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    ref={(element) => {
+                      tabRefs.current[index] = element;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab)}
+                    className={`relative z-10 shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-600 hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span className="relative z-10">{tab}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
         </div>
 
-        <ScrollReveal delay={0.08}>
-        <m.div
+        <div
           key={activeTab}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {filteredProjects.map((project: ProjectItem, index) => {
@@ -244,8 +242,7 @@ export function Projects() {
               </m.article>
             );
           })}
-        </m.div>
-        </ScrollReveal>
+        </div>
       </div>
 
       {modalState ? (

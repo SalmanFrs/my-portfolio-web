@@ -39,7 +39,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#" className="flex items-center gap-2.5">
+        <a href="#" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-200/70 bg-sky-50 text-sky-600">
             <LuSnowflake className="h-4 w-4" />
           </span>
@@ -53,12 +53,12 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-sky-100/80 hover:text-[#0369A1]"
+              className="rounded-full px-1.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-sky-100/80 hover:text-[#0369A1] lg:px-2 xl:px-3 xl:text-sm"
             >
               {link.label}
             </a>
@@ -66,13 +66,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="relative hidden sm:block" ref={dropdownRef}>
+          <div className="relative hidden shrink-0 lg:block" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setCvOpen((prev) => !prev)}
               aria-expanded={cvOpen}
               aria-haspopup="menu"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm transition-colors hover:border-sky-200 hover:bg-accent/60 hover:text-accent-foreground"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-white px-2 py-1.5 text-[11px] font-semibold text-foreground shadow-sm transition-colors hover:border-sky-200 hover:bg-accent/60 hover:text-accent-foreground xl:px-3 xl:text-xs"
             >
               <LuDownload className="h-3.5 w-3.5 text-ice" />
               <span>Download CV</span>
@@ -117,7 +117,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-white p-2 text-foreground transition-colors hover:bg-surface md:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-white p-2 text-foreground transition-colors hover:bg-surface lg:hidden"
             aria-label={
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -134,7 +134,7 @@ export function Navbar() {
 
       {mobileOpen && (
         <nav
-          className="border-t border-border bg-white/95 px-4 py-4 backdrop-blur-md md:hidden"
+          className="border-t border-border bg-white/95 px-4 py-4 backdrop-blur-md lg:hidden"
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-2">
