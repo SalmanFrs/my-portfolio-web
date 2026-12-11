@@ -26,7 +26,13 @@ export function Certificates() {
 
         <ScrollReveal delay={0.08}>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {portfolioData.certifications.map((cert) => {
+          {[...portfolioData.certifications]
+            .sort(
+              (a, b) =>
+                Number(b.id.slice("cert-".length)) -
+                Number(a.id.slice("cert-".length)),
+            )
+            .map((cert) => {
             const certImages =
               cert.imagesUrl && cert.imagesUrl.length > 0
                 ? cert.imagesUrl
@@ -95,7 +101,7 @@ export function Certificates() {
                 </div>
               </article>
             );
-          })}
+            })}
         </div>
         </ScrollReveal>
       </div>

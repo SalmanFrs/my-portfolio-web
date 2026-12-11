@@ -135,7 +135,7 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      id: "fate-series-website",
+      id: "project-1",
       title: "Fate Series Information Website",
       subtitle: "Informational website about the Fate series",
       category: "Static Website",
@@ -154,7 +154,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/SalmanFrs/SalmanFrs.github.io",
     },
     {
-      id: "hoyoverse-website",
+      id: "project-2",
       title: "HoYoverse Games Website",
       subtitle: "An informational website about HoYoverse games",
       category: "Static Website",
@@ -175,7 +175,7 @@ export const portfolioData: PortfolioData = {
         "https://github.com/SalmanFrs/WEB_10122145_SalmanFaris_PABCL2024",
     },
     {
-      id: "australia-bushfire-monitor",
+      id: "project-3",
       title: "Australia Bushfire Monitor (2023)",
       subtitle: "Spatio-temporal hotspot & radiative power analytics",
       category: "Tableau Dashboard",
@@ -194,7 +194,7 @@ export const portfolioData: PortfolioData = {
         "https://public.tableau.com/views/Australia_Bushfire_Monitor_2023/Dashboard1",
     },
     {
-      id: "brin-signal-dashboard",
+      id: "project-4",
       title: "BRIN Signal Analysis Dashboard",
       subtitle: "Signal processing & anomaly detection pipeline",
       category: "Streamlit App",
@@ -214,7 +214,7 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
-      id: "mini-blog-ibm",
+      id: "project-5",
       title: "Mini Blog IBM",
       subtitle: "Automated blog generator with IBM Granite LLM",
       category: "LLM Web Application",
@@ -235,7 +235,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/SalmanFrs/Mini-Blog-IBM",
     },
     {
-      id: "pothole-severity-classification",
+      id: "project-6",
       title: "Pothole Severity Classification",
       subtitle: "YOLOv11-based road damage detection & classification",
       category: "Computer Vision",
@@ -257,7 +257,7 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
-      id: "personal-portfolio",
+      id: "project-7",
       title: "Personal Portfolio Website",
       subtitle:
         "A responsive portfolio for showcasing technical projects and experience",
@@ -278,7 +278,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/SalmanFrs/my-portfolio-Web",
     },
     {
-      id: "kariertrack",
+      id: "project-8",
       title: "KarierTrack",
       subtitle: "A full-stack career pipeline & resume A/B testing platform",
       category: "Web Application",
@@ -299,7 +299,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/SalmanFrs/kariertrack",
     },
     {
-      id: "image-toolkit",
+      id: "project-9",
       title: "Image Toolkit",
       subtitle:
         "A privacy-first, zero-backend AI image editing & optimization suite",
@@ -321,7 +321,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/SalmanFrs/image-toolkit",
     },
     {
-      id: "invtrack",
+      id: "project-10",
       title: "InvTrack",
       subtitle:
         "A full-stack multi-warehouse inventory & transfer management system",
@@ -364,46 +364,15 @@ export const portfolioData: PortfolioData = {
 
   certifications: [
     {
-      id: "cert-6",
-      issuer: "Coding Studio",
-      name: "Fundamental Algoritma",
-      issuedYear: "Issued Oct 2026",
-      accentColor: "primary",
-      imageUrl: "images/certifications/Fundamental Algoritma Coding Studio.png",
-      credentialUrl: "https://member.codingstudio.id/certificate/O1KmWz8kca",
-      credentialId: "O1KmWz8kca",
-    },
-    {
-      id: "cert-5",
-      issuer: "Google for Education",
-      name: "Gemini Certified Student - University",
-      issuedYear: "Issued Aug 2026 - Expires Aug 2029",
+      id: "cert-1",
+      issuer: "Cisco",
+      name: "CCNA: Introduction to Networks",
+      issuedYear: "Issued Feb 2024",
       accentColor: "secondary",
-      imageUrl: "images/certifications/Gemini Certified Student University.png",
+      imageUrl: "images/certifications/CCNA Introduction to Networks.png",
       credentialUrl:
-        "https://edu.google.accredible.com/c11b3cd5-3fbc-4549-bd7f-04a687d8a5f6#acc.Om7hQC9a",
-      credentialId: "192517103",
-    },
-    {
-      id: "cert-4",
-      issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-      name: "Certified Associate Data Scientist (CADS)",
-      issuedYear: "Issued Mar 2026 - Expires Mar 2029",
-      accentColor: "primary",
-      imagesUrl: [
-        "images/certifications/BNSP - Certified Associate Data Scientist 1.png",
-        "images/certifications/BNSP - Certified Associate Data Scientist 2.png",
-      ],
-      credentialId: "TIK.317.00898 2026",
-    },
-    {
-      id: "cert-3",
-      issuer: "Universitas Komputer Indonesia (UNIKOM)",
-      name: "TOEFL: Language Center UNIKOM",
-      issuedYear: "Issued Nov 2025 - Expires Nov 2027",
-      accentColor: "secondary",
-      imageUrl: "images/certifications/TOEFL Language Center UNIKOM.png",
-      credentialId: "11.25.05003",
+        "https://www.credly.com/badges/b9ef9980-853f-4c8b-9d8c-4b9ea15bff2f/public_url",
+      credentialId: "b9ef9980-853f-4c8b-9d8c-4b9ea15bff2f",
     },
     {
       id: "cert-2",
@@ -418,15 +387,46 @@ export const portfolioData: PortfolioData = {
       credentialId: "0703e205-2714-4bc1-9790-2b7bb3c75670",
     },
     {
-      id: "cert-1",
-      issuer: "Cisco",
-      name: "CCNA: Introduction to Networks",
-      issuedYear: "Issued Feb 2024",
+      id: "cert-3",
+      issuer: "Universitas Komputer Indonesia (UNIKOM)",
+      name: "TOEFL: Language Center UNIKOM",
+      issuedYear: "Issued Nov 2025 - Expires Nov 2027",
       accentColor: "secondary",
-      imageUrl: "images/certifications/CCNA Introduction to Networks.png",
+      imageUrl: "images/certifications/TOEFL Language Center UNIKOM.png",
+      credentialId: "11.25.05003",
+    },
+    {
+      id: "cert-4",
+      issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+      name: "Certified Associate Data Scientist (CADS)",
+      issuedYear: "Issued Mar 2026 - Expires Mar 2029",
+      accentColor: "primary",
+      imagesUrl: [
+        "images/certifications/BNSP - Certified Associate Data Scientist 1.png",
+        "images/certifications/BNSP - Certified Associate Data Scientist 2.png",
+      ],
+      credentialId: "TIK.317.00898 2026",
+    },
+    {
+      id: "cert-5",
+      issuer: "Google for Education",
+      name: "Gemini Certified Student - University",
+      issuedYear: "Issued Aug 2026 - Expires Aug 2029",
+      accentColor: "secondary",
+      imageUrl: "images/certifications/Gemini Certified Student University.png",
       credentialUrl:
-        "https://www.credly.com/badges/b9ef9980-853f-4c8b-9d8c-4b9ea15bff2f/public_url",
-      credentialId: "b9ef9980-853f-4c8b-9d8c-4b9ea15bff2f",
+        "https://edu.google.accredible.com/c11b3cd5-3fbc-4549-bd7f-04a687d8a5f6#acc.Om7hQC9a",
+      credentialId: "192517103",
+    },
+    {
+      id: "cert-6",
+      issuer: "Coding Studio",
+      name: "Fundamental Algoritma",
+      issuedYear: "Issued Oct 2026",
+      accentColor: "primary",
+      imageUrl: "images/certifications/Fundamental Algoritma Coding Studio.png",
+      credentialUrl: "https://member.codingstudio.id/certificate/O1KmWz8kca",
+      credentialId: "O1KmWz8kca",
     },
   ],
 

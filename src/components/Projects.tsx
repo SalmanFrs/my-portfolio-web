@@ -15,19 +15,6 @@ type FilterTab = "All" | "Web Development" | "Data & AI";
 
 const filterTabs: FilterTab[] = ["All", "Web Development", "Data & AI"];
 
-const projectOrder: Record<string, number> = {
-  KarierTrack: 1,
-  "Image Toolkit": 2,
-  "BRIN Signal Analysis Dashboard": 3,
-  "Pothole Severity Classification": 4,
-  InvTrack: 5,
-  "Australia Bushfire Monitor (2023)": 6,
-  "Mini Blog IBM": 7,
-  "Personal Portfolio Website": 8,
-  "HoYoverse Games Website": 9,
-  "Fate Series Information Website": 10,
-};
-
 export function Projects() {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -68,7 +55,9 @@ export function Projects() {
       return project.filterCategories.includes("Web Development");
     })
     .sort(
-      (a, b) => (projectOrder[a.title] ?? 99) - (projectOrder[b.title] ?? 99),
+      (a, b) =>
+        Number(b.id.slice("project-".length)) -
+        Number(a.id.slice("project-".length)),
     );
 
   const descriptionKey = activeTab === "Data & AI" ? "Data & ML" : activeTab;
