@@ -81,13 +81,20 @@ export function Hero() {
             className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248_/_0.32),transparent)]"
             aria-hidden="true"
           />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-2 border-white/80 bg-card shadow-frost-lg ring-1 ring-sky-200/70">
-            <img
-              src={profile.avatarUrl}
-              alt={`Portrait of ${profile.fullName}`}
-              className="h-full w-full object-cover"
+          <div className="relative overflow-hidden rounded-[28px] p-[3px] shadow-[0_20px_50px_-15px_rgba(2,132,199,0.22)]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-[-50%] animate-[spin_7s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,transparent_68%,rgba(56,189,248,0.5)_84%,#0284C7_94%,transparent_100%)] motion-reduce:animate-none"
             />
-
+            <div className="relative rounded-[25px] border border-sky-200/70 bg-white/85 p-1.5 backdrop-blur-md">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-card">
+                <img
+                  src={profile.avatarUrl}
+                  alt={`Portrait of ${profile.fullName}`}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
