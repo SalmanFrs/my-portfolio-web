@@ -106,6 +106,7 @@ my-portfolio-web/
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
+├── .env.example
 ├── .gitignore
 ├── .oxlintrc.json
 ├── AGENTS.md
@@ -181,6 +182,20 @@ Install [Node.js](https://nodejs.org/) and npm. Use a Node.js version compatible
    ```
 
    > _(Requires Python 3 & Pillow: `pip install Pillow`)_
+
+---
+
+## 📜 Available Scripts
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| `dev` | `npm run dev` | Start local development server at `http://localhost:5173/` |
+| `build` | `npm run build` | TypeScript check (`tsc -b`) + Vite production build to `dist/` |
+| `lint` | `npm run lint` | Run `oxlint` for JavaScript/TypeScript linting |
+| `preview` | `npm run preview` | Preview production build locally |
+| `resize-images` | `npm run resize-images` | Optimize project screenshots using Python script (requires Pillow) |
+
+> The `build` script runs `tsc -b && vite build`, ensuring type safety before bundling.
 
 ---
 
@@ -265,6 +280,40 @@ Place certificate images in `public/images/certifications/`, then update the cer
 Include the available details, such as the certificate name, issuer, issue date, credential ID, image path (or `imagesUrl` array for multi-page certificates), and official credential URL. Only include a verification link when a genuine link is available.
 
 ---
+
+## 🧩 Component Overview
+
+| Component | File | Description |
+|-----------|------|-------------|
+| `About` | `src/components/About.tsx` | About section with profile specs, languages, location, and personal strengths. |
+| `Certificates` | `src/components/Certificates.tsx` | Certificate showcase grid with issuer info, dates, credential IDs, and verification links. Supports multi-image certificates. |
+| `Contact` | `src/components/Contact.tsx` | Contact section with email copy button and social links. Requires `VITE_WEB3FORMS_KEY` for form submission. |
+| `Education` | `src/components/Education.tsx` | Education history section. |
+| `Experience` | `src/components/Experience.tsx` | Work experience timeline with role, organization, period, location, and bullet points. |
+| `Footer` | `src/components/Footer.tsx` | Site footer with copyright and quick links. |
+| `Hero` | `src/components/Hero.tsx` | Hero/landing section with name, headline, CTAs, and profile photo. |
+| `ImageModal` | `src/components/ImageModal.tsx` | Full-screen image modal for viewing project and certificate screenshots. |
+| `Navbar` | `src/components/Navbar.tsx` | Fixed top navigation with scroll-spy and mobile-responsive menu. |
+| `NotFound` | `src/components/NotFound.tsx` | 404 page shown for routes other than `/`. |
+| `Projects` | `src/components/Projects.tsx` | Project gallery with category filtering (All / Data & ML / Web Development) and image carousels. |
+| `SectionHeading` | `src/components/SectionHeading.tsx` | Reusable section heading component with eyebrow label and title. |
+| `Skills` | `src/components/Skills.tsx` | Technical skills grid grouped by category with color-coded tags. |
+| `Snowfall` | `src/components/Snowfall.tsx` | Ambient falling snow animation (28 particles) that respects `prefers-reduced-motion`. |
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the project root based on `.env.example`:
+
+```env
+# Web3Forms Access Key (Get yours at https://web3forms.com/)
+VITE_WEB3FORMS_KEY=your_web3forms_access_key_here
+```
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `VITE_WEB3FORMS_KEY` | Yes | Access key for Web3Forms contact form service. Get a free key at [web3forms.com](https://web3forms.com/). |
+
+> This variable is used by the `Contact` component to handle form submissions. Without it, the contact form will not send emails.
 
 ## 📄 License
 

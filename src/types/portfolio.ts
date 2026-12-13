@@ -82,7 +82,6 @@ export interface PortfolioData {
     location: string;
     openToRoles: boolean;
     gpa?: string;
-    ipk?: string;
     workPreference: string;
     avatarUrl: string;
     email: string;

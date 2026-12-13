@@ -68,7 +68,7 @@ export function Projects() {
       className="border-b border-border bg-background py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        {/* Header Kiri + Segmented Filter Pill Kanan */}
+        {/* Left header + segmented filter pill on the right */}
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 [&>div]:mb-0">
             <ScrollReveal>

@@ -28,7 +28,7 @@ export const portfolioData: PortfolioData = {
     graduationYear: "2026",
     location: "Karawang, Indonesia",
     openToRoles: true,
-    ipk: "3.80 / 4.00",
+    gpa: "3.80 / 4.00",
     workPreference: "Open to Work",
     avatarUrl: "/profile.jpg",
     email: "salmanfarisalhaitami@gmail.com",

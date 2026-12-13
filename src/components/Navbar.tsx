@@ -244,7 +244,7 @@ export function Navbar() {
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent/70 hover:text-accent-foreground"
                 >
                   <LuDownload className="h-3.5 w-3.5 text-ice" />
-                  <span>CV - Indonesia (PDF)</span>
+                  <span>CV - Indonesian (PDF)</span>
                 </a>
               </div>
             ) : null}
@@ -317,7 +317,7 @@ export function Navbar() {
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-foreground"
               >
                 <LuDownload className="h-3.5 w-3.5 text-ice" />
-                CV - Indonesia (PDF)
+                CV - Indonesian (PDF)
               </a>
             </div>
           </div>

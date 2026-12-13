@@ -64,7 +64,7 @@ export function ImageModal({
       onClick={onClose}
       className="fixed inset-0 z-50 flex flex-col justify-between bg-slate-950/75 p-4 backdrop-blur-md sm:p-6"
     >
-      {/* Top Bar: Judul, Indikator Halaman & Tombol Close */}
+      {/* Top bar: Title, page indicator & close button */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/90 px-4 py-2.5 shadow-frost backdrop-blur-md"
@@ -90,7 +90,7 @@ export function ImageModal({
         </button>
       </div>
 
-      {/* Area Tengah: Gambar Utuh + Panah Samping (Desktop) */}
+      {/* Center area: full image + side arrows (desktop) */}
       <div className="relative mx-auto my-auto flex w-full max-w-5xl items-center justify-center py-3">
         {hasMultiple ? (
           <button
@@ -132,7 +132,7 @@ export function ImageModal({
         ) : null}
       </div>
 
-      {/* Bottom Bar: Kontrol Navigasi Khusus Mobile + Petunjuk Tutup */}
+      {/* Bottom bar: mobile-only navigation controls + close hint */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2"

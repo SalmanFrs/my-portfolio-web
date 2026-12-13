@@ -95,7 +95,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.08}>
         <div className="grid gap-10 overflow-hidden rounded-3xl border border-border bg-white/85 p-5 shadow-frost backdrop-blur-md sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
-          {/* Kolom Kiri: Heading + Kotak Email & Copy + Sosial Media */}
+          {/* Left column: Heading + Email box & Copy + Social Media */}
           <div className="flex min-w-0 flex-col justify-between gap-7">
             <div className="min-w-0 [&>div]:mb-0">
               <ScrollReveal>
@@ -167,7 +167,7 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Form Pesan Langsung */}
+          {/* Right column: Direct Message Form */}
           <form onSubmit={handleSubmit} className="min-w-0 space-y-4">
             {/* Honeypot Anti-Spam */}
             <input

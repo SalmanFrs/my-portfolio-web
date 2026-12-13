@@ -56,7 +56,7 @@ export function About() {
             </div>
           </div>
 
-          {/* Kolom Kanan: 3 Kartu Metrik Besar & Lega */}
+          {/* Right column: 3 large & spacious metric cards */}
           <div className="space-y-4">
             {metrics.map((item) => (
               <div
