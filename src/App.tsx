@@ -9,12 +9,12 @@ import { Navbar } from "./components/Navbar";
 import { Projects } from "./components/Projects";
 import { Skills } from "./components/Skills";
 import { Snowfall } from "./components/Snowfall";
-import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
+import { LazyMotion, MotionConfig, domMax } from "motion/react";
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={domMax}>
         <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-muted-foreground antialiased">
           <Snowfall />
           <Navbar />
