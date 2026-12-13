@@ -68,6 +68,9 @@ my-portfolio-web/
 │       │   ├── Fundamental Algoritma Coding Studio.png
 │       │   ├── Gemini Certified Student University.png
 │       │   └── TOEFL Language Center UNIKOM.png
+│       ├── logos/
+│       │   ├── logo-brin.svg
+│       │   └── logo-unikom.svg
 │       ├── australia-bushfire-dashboard.png
 │       ├── brin-anomaly.png
 │       ├── brin-dashboard.png
@@ -93,6 +96,7 @@ my-portfolio-web/
 │   │   ├── Hero.tsx
 │   │   ├── ImageModal.tsx
 │   │   ├── Navbar.tsx
+│   │   ├── NotFound.tsx
 │   │   ├── Projects.tsx
 │   │   ├── SectionHeading.tsx
 │   │   ├── Skills.tsx
@@ -121,6 +125,7 @@ my-portfolio-web/
 ├── tsconfig.app.json
 ├── tsconfig.json
 ├── tsconfig.node.json
+├── vercel.json
 └── vite.config.ts
 ```
 
