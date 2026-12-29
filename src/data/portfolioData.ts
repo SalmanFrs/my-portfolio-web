@@ -273,7 +273,7 @@ export const portfolioData: PortfolioData = {
         { name: "Tailwind CSS", colorVariant: "primary" },
         { name: "Vercel", colorVariant: "neutral" },
       ],
-      liveDemoUrl: "https://salman-portfolio-web.vercel.app/",
+      liveDemoUrl: "https://salmanfarisalhaitami.cv/",
       githubUrl: "https://github.com/SalmanFrs/my-portfolio-Web",
     },
     {
