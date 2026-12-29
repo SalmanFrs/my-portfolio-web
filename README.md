@@ -8,7 +8,7 @@
 
 A modern, responsive personal portfolio website showcasing data science pipelines, machine learning projects, and full-stack web applications. Built with React 19, TypeScript, and a customized Tailwind CSS design system, with a focus on accessibility, maintainability, and a consistent user experience.
 
-🔗 **Live Demo:** [https://salmanfarisalhaitami.cv/](https://salmanfarisalhaitami.cv/)  
+🔗 **Live Demo:** [https://salmanfarisalhaitami.cv](https://salmanfarisalhaitami.cv)  
 📁 **Repository:** [https://github.com/SalmanFrs/my-portfolio-web](https://github.com/SalmanFrs/my-portfolio-web)
 
 ![Portfolio Preview](public/images/my-portfolio-web.png?v=2)
